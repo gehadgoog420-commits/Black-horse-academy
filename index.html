@@ -145,7 +145,8 @@ td button{padding:6px 9px;font-size:11px;margin:2px}
 .tabs button.on{background:var(--gold);color:#17130b}
 .playerline{padding:12px;border-bottom:1px solid #343b3c;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .playerline:last-child{border:0}
-.badge{display:inline-block;border:1px solid #66532e;color:var(--gold2);border-radius:30px;padding:3px 9px;font-size:11px}
+.badge{display:inline-block;border:1px solid #66532e;color:var(--gold2);border-radius:30px;padding:3px 9px;font-size:11px;margin:2px}
+.metrics-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .footer{text-align:center;padding:35px 10px;color:#887c61;font:11px Cinzel,serif;letter-spacing:2px}
 .qrbox{display:inline-block;background:white;padding:12px;border-radius:10px;margin:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -604,19 +605,25 @@ header, .nav, .navbar, .topbar, .header{
 
 <div id="pTabEvaluations" class="parentTab">
 <div class="card">
-<h3>تقييمات اللاعب ورأي ولي الأمر (من 1 إلى 5)</h3>
+<h3>تقييمات اللاعب وتقييم ولي الأمر اليومي (من 1 إلى 5)</h3>
 <div id="parentCoachEvaluationsBox">جاري تحميل تقييمات اللاعب…</div>
 <hr class="about-divider">
 <div id="parentFeedbackForm" class="hidden">
 <label>اللاعب<select id="feedbackPlayer"></select></label>
-<div class="formgrid">
-<label>تقييم مستوى اللاعب (من 1 إلى 5)<input id="feedbackLevel" type="number" min="1" max="5" step="1"></label>
-<label>تقييم الأكاديمية (من 1 إلى 5)<input id="feedbackAcademy" type="number" min="1" max="5" step="1"></label>
+<div class="formgrid" style="margin-top:10px">
+<label>الصلاة (من 1 إلى 5)<input id="fbPrayer" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>الفطار (من 1 إلى 5)<input id="fbBreakfast" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>الغداء (من 1 إلى 5)<input id="fbLunch" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>العشاء (من 1 إلى 5)<input id="fbDinner" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>النوم بدري (من 1 إلى 5)<input id="fbSleepEarly" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>النوم متأخر (من 1 إلى 5)<input id="fbSleepLate" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>المذاكرة (من 1 إلى 5)<input id="fbStudy" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
+<label>السلوك (من 1 إلى 5)<input id="fbBehavior" type="number" min="1" max="5" step="1" placeholder="1 إلى 5"></label>
 </div>
-<label>ملاحظات<textarea id="feedbackComment"></textarea></label>
-<button id="btnSendParentFeedback" type="button" onclick="sendParentFeedback()">إرسال الرأي</button>
+<label style="margin-top:10px">ملاحظات<textarea id="feedbackComment"></textarea></label>
+<button id="btnSendParentFeedback" type="button" onclick="sendParentFeedback()">إرسال التقييم</button>
 </div>
-<div id="feedbackStatus" class="notice">نموذج الرأي يظهر عند تفعيله من الإدارة.</div>
+<div id="feedbackStatus" class="notice">نموذج التقييم يظهر عند تفعيله من الإدارة.</div>
 <div id="parentSubmittedFeedbackBox" style="margin-top:12px"></div>
 </div>
 </div>
@@ -781,12 +788,21 @@ header, .nav, .navbar, .topbar, .header{
 <label>اللاعب<select id="evalPlayer"></select></label>
 <label>تاريخ التقييم<input id="evalDate" type="date" onclick="this.showPicker && this.showPicker()"></label>
 </div>
-<div class="formgrid">
+<div class="formgrid" style="margin-top:10px">
 <label>المستوى الفني (من 1 إلى 5)<input id="tech" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
 <label>السلوك (من 1 إلى 5)<input id="beh" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
 <label>اللياقة / البدني (من 1 إلى 5)<input id="fit" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>الرشاقة (من 1 إلى 5)<input id="evalAgility" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>المرونة (من 1 إلى 5)<input id="evalFlexibility" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>التوافق (من 1 إلى 5)<input id="evalCoordination" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>السرعة (من 1 إلى 5)<input id="evalSpeed" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>التصويب (من 1 إلى 5)<input id="evalShooting" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>المهارات (من 1 إلى 5)<input id="evalSkills" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>التعاون مع زملائه (من 1 إلى 5)<input id="evalTeamwork" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>الكنترول (من 1 إلى 5)<input id="evalControl" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
+<label>الباص (من 1 إلى 5)<input id="evalPassing" type="text" inputmode="numeric" placeholder="أدخل رقم من 1 إلى 5"></label>
 </div>
-<label>ملاحظات المدرب<textarea id="evalNotes"></textarea></label>
+<label style="margin-top:10px">ملاحظات المدرب<textarea id="evalNotes"></textarea></label>
 <div class="actions">
 <button type="submit">حفظ تقييم المدرب</button>
 <button type="button" class="secondary" onclick="resetEvalForm()">إلغاء التعديل</button>
@@ -956,6 +972,112 @@ let localEventBookings = [];
 let localParentProfiles = [];
 let parentBookingsCache = [];
 let activeParentTabId = 'pTabEvaluations';
+
+const COACH_METRIC_DEFS = [
+  { key: 'technical_score', inputId: 'tech', label: 'المستوى الفني' },
+  { key: 'behavior_score', inputId: 'beh', label: 'السلوك' },
+  { key: 'fitness_score', inputId: 'fit', label: 'اللياقة' },
+  { key: 'agility_score', inputId: 'evalAgility', label: 'الرشاقة' },
+  { key: 'flexibility_score', inputId: 'evalFlexibility', label: 'المرونة' },
+  { key: 'coordination_score', inputId: 'evalCoordination', label: 'التوافق' },
+  { key: 'speed_score', inputId: 'evalSpeed', label: 'السرعة' },
+  { key: 'shooting_score', inputId: 'evalShooting', label: 'التصويب' },
+  { key: 'skills_score', inputId: 'evalSkills', label: 'المهارات' },
+  { key: 'teamwork_score', inputId: 'evalTeamwork', label: 'التعاون مع زملائه' },
+  { key: 'control_score', inputId: 'evalControl', label: 'الكنترول' },
+  { key: 'passing_score', inputId: 'evalPassing', label: 'الباص' }
+];
+
+const PARENT_METRIC_DEFS = [
+  { key: 'prayer_rating', inputId: 'fbPrayer', label: 'الصلاة' },
+  { key: 'breakfast_rating', inputId: 'fbBreakfast', label: 'الفطار' },
+  { key: 'lunch_rating', inputId: 'fbLunch', label: 'الغداء' },
+  { key: 'dinner_rating', inputId: 'fbDinner', label: 'العشاء' },
+  { key: 'sleep_early_rating', inputId: 'fbSleepEarly', label: 'النوم بدري' },
+  { key: 'sleep_late_rating', inputId: 'fbSleepLate', label: 'النوم متأخر' },
+  { key: 'study_rating', inputId: 'fbStudy', label: 'المذاكرة' },
+  { key: 'behavior_rating', inputId: 'fbBehavior', label: 'السلوك' }
+];
+
+const META_MARKER = '[[BH_EVAL_JSON]]';
+
+function parsePackedMetrics(rawText){
+  const str = String(rawText ?? '');
+  const idx = str.indexOf(META_MARKER);
+  if(idx === -1){
+    return { cleanNotes: str.trim(), metrics: {} };
+  }
+  const cleanNotes = str.slice(0, idx).trim();
+  const jsonPart = str.slice(idx + META_MARKER.length).trim();
+  try{
+    const parsed = JSON.parse(jsonPart);
+    return { cleanNotes, metrics: (parsed && typeof parsed === 'object') ? parsed : {} };
+  }catch(_){
+    return { cleanNotes, metrics: {} };
+  }
+}
+
+function packNotesWithMetrics(notes, metricsObj){
+  const clean = String(notes || '').trim();
+  const hasMetrics = metricsObj && Object.keys(metricsObj).some(k => metricsObj[k] !== null && metricsObj[k] !== undefined);
+  if(!hasMetrics) return clean || null;
+  const serialized = `${META_MARKER}${JSON.stringify(metricsObj)}`;
+  return clean ? `${clean}\n${serialized}` : serialized;
+}
+
+function extractCoachEvaluationView(row){
+  const parsed = parsePackedMetrics(row?.notes);
+  const scores = {};
+  COACH_METRIC_DEFS.forEach(def => {
+    const directVal = row?.[def.key];
+    const metaVal = parsed.metrics?.[def.key];
+    scores[def.key] = (directVal !== undefined && directVal !== null && directVal !== '')
+      ? directVal
+      : ((metaVal !== undefined && metaVal !== null && metaVal !== '') ? metaVal : null);
+  });
+  return {
+    scores,
+    cleanNotes: parsed.cleanNotes
+  };
+}
+
+function extractParentFeedbackView(row){
+  const parsed = parsePackedMetrics(row?.comments);
+  const scores = {};
+  PARENT_METRIC_DEFS.forEach(def => {
+    const directVal = row?.[def.key];
+    const metaVal = parsed.metrics?.[def.key];
+    scores[def.key] = (directVal !== undefined && directVal !== null && directVal !== '')
+      ? directVal
+      : ((metaVal !== undefined && metaVal !== null && metaVal !== '') ? metaVal : null);
+  });
+  return {
+    scores,
+    cleanComments: parsed.cleanNotes
+  };
+}
+
+function formatMetricsSummary(defs, scoresObj){
+  const parts = [];
+  defs.forEach(def => {
+    const val = scoresObj?.[def.key];
+    if(val !== null && val !== undefined && val !== ''){
+      parts.push(`${def.label}: ${val}/5`);
+    }
+  });
+  return parts.length ? parts.join(' · ') : '—';
+}
+
+function formatMetricsBadges(defs, scoresObj){
+  const badges = [];
+  defs.forEach(def => {
+    const val = scoresObj?.[def.key];
+    if(val !== null && val !== undefined && val !== ''){
+      badges.push(`<span class="badge">${esc(def.label)}: ${esc(val)}/5</span>`);
+    }
+  });
+  return badges.length ? `<div class="metrics-pills">${badges.join('')}</div>` : '<p class="muted small">لا توجد درجات مسجلة بعد</p>';
+}
 
 const $=id=>document.getElementById(id),
 today=()=>{
@@ -2384,15 +2506,17 @@ function editCoachEvaluation(id){
   if(!user) return;
   const ev = coachEvalsCache.find(x=>String(x.id)===String(id));
   if(!ev) return;
+  const parsed = extractCoachEvaluationView(ev);
   $('editEvalId').value = ev.id;
   if($('evalPlayerSearch')) $('evalPlayerSearch').value = '';
   populateEvalPlayers();
   $('evalPlayer').value = ev.player_id || '';
   if($('evalDate')) $('evalDate').value = ev.evaluation_date || today();
-  $('tech').value = ev.technical_score ?? '';
-  $('beh').value = ev.behavior_score ?? '';
-  $('fit').value = ev.fitness_score ?? '';
-  $('evalNotes').value = ev.notes || '';
+  COACH_METRIC_DEFS.forEach(def => {
+    const el = $(def.inputId);
+    if(el) el.value = parsed.scores[def.key] ?? '';
+  });
+  $('evalNotes').value = parsed.cleanNotes || '';
   setNotice($('evalMsg'), 'جاري تعديل التقييم المحدد…');
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -2434,6 +2558,44 @@ async function deleteAllCoachEvaluations(){
   await loadCoachEvaluationsAdmin();
 }
 
+async function saveCoachEvaluationRecords(client, rowsToSave, editId){
+  const fullRows = rowsToSave.map(r => {
+    const packedNotes = packNotesWithMetrics(r.rawNotes, r.scores);
+    return {
+      player_id: r.player_id,
+      evaluation_date: r.evaluation_date,
+      ...r.scores,
+      notes: packedNotes
+    };
+  });
+
+  const coreRows = rowsToSave.map(r => {
+    const packedNotes = packNotesWithMetrics(r.rawNotes, r.scores);
+    return {
+      player_id: r.player_id,
+      evaluation_date: r.evaluation_date,
+      technical_score: r.scores.technical_score,
+      behavior_score: r.scores.behavior_score,
+      fitness_score: r.scores.fitness_score,
+      notes: packedNotes
+    };
+  });
+
+  if(editId){
+    let res = await client.from('player_evaluations').update(fullRows[0]).eq('id', editId).select('id').maybeSingle();
+    if(res.error){
+      res = await client.from('player_evaluations').update(coreRows[0]).eq('id', editId).select('id').maybeSingle();
+    }
+    return res;
+  }else{
+    let res = await client.from('player_evaluations').insert(fullRows).select('id');
+    if(res.error){
+      res = await client.from('player_evaluations').insert(coreRows).select('id');
+    }
+    return res;
+  }
+}
+
 $('evalForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!user){setNotice($('evalMsg'),'غير مصرح. يرجى تسجيل الدخول كمدير.','err');return;}
@@ -2442,27 +2604,32 @@ $('evalForm').addEventListener('submit',async e=>{
   const editId=$('editEvalId').value;
   const playerId=$('evalPlayer').value;
   if(!playerId){setNotice($('evalMsg'),'يرجى اختيار اللاعب أو اختيار الكل أولًا.','err');return;}
-  const techVal=parseScore1To5($('tech').value);
-  const behVal=parseScore1To5($('beh').value);
-  const fitVal=parseScore1To5($('fit').value);
-  if(techVal === null || behVal === null || fitVal === null){
-    setNotice($('evalMsg'),'يرجى إدخال رقم صحيح من 1 إلى 5 في المستوى الفني والسلوك واللياقة.','err');
-    return;
+
+  const parsedScores = {};
+  for(const def of COACH_METRIC_DEFS){
+    const el = $(def.inputId);
+    const val = parseScore1To5(el?.value);
+    if(val === null){
+      setNotice($('evalMsg'), `يرجى إدخال رقم صحيح من 1 إلى 5 في خانة (${def.label}).`, 'err');
+      el?.focus();
+      return;
+    }
+    parsedScores[def.key] = val;
   }
-  const notesVal = $('evalNotes').value.trim()||null;
+
+  const rawNotes = $('evalNotes').value.trim()||null;
   const evalDate = $('evalDate')?.value || today();
 
   if(editId){
-    const {data,error}=await client.from('player_evaluations').update({
-      player_id:playerId,
-      evaluation_date:evalDate,
-      technical_score:techVal,
-      behavior_score:behVal,
-      fitness_score:fitVal,
-      notes:notesVal
-    }).eq('id',editId).select('id').maybeSingle();
-    if(error || !data){
-      setNotice($('evalMsg'),error?.message||'تعذر تحديث التقييم.','err');
+    const res = await saveCoachEvaluationRecords(client, [{
+      player_id: playerId,
+      evaluation_date: evalDate,
+      scores: parsedScores,
+      rawNotes
+    }], editId);
+
+    if(res.error || !res.data){
+      setNotice($('evalMsg'),res.error?.message||'تعذر تحديث التقييم.','err');
       return;
     }
     setNotice($('evalMsg'),'تم الحفظ بنجاح.','ok');
@@ -2480,36 +2647,33 @@ $('evalForm').addEventListener('submit',async e=>{
       return;
     }
     const batchRows = activePlayers.map(pl=>({
-      player_id:pl.id,
-      evaluation_date:evalDate,
-      technical_score:techVal,
-      behavior_score:behVal,
-      fitness_score:fitVal,
-      notes:notesVal
+      player_id: pl.id,
+      evaluation_date: evalDate,
+      scores: parsedScores,
+      rawNotes
     }));
-    const {data,error}=await client.from('player_evaluations').insert(batchRows).select('id');
-    if(error || !data || !data.length){
-      setNotice($('evalMsg'),error?.message||'تعذر حفظ تقييمات جميع اللاعبين.','err');
+    const res = await saveCoachEvaluationRecords(client, batchRows, null);
+    if(res.error || !res.data || !res.data.length){
+      setNotice($('evalMsg'),res.error?.message||'تعذر حفظ تقييمات جميع اللاعبين.','err');
       return;
     }
     setNotice($('evalMsg'),'تم الحفظ بنجاح.','ok');
-    showPlayerSavePopup('تم الحفظ بنجاح', `تم حفظ تقييم المدرب لجميع اللاعبين (${data.length} لاعب)`);
+    showPlayerSavePopup('تم الحفظ بنجاح', `تم حفظ تقييم المدرب لجميع اللاعبين (${res.data.length} لاعب)`);
     resetEvalForm();
     await loadCoachEvaluationsAdmin();
     await loadParentFeedbackAdmin();
     return;
   }
 
-  let {data,error}=await client.from('player_evaluations').insert({
-    player_id:playerId,
-    evaluation_date:evalDate,
-    technical_score:techVal,
-    behavior_score:behVal,
-    fitness_score:fitVal,
-    notes:notesVal
-  }).select('id').maybeSingle();
-  if(error || !data){
-    setNotice($('evalMsg'),error?.message||'تعذر حفظ تقييم المدرب.','err');
+  const res = await saveCoachEvaluationRecords(client, [{
+    player_id: playerId,
+    evaluation_date: evalDate,
+    scores: parsedScores,
+    rawNotes
+  }], null);
+
+  if(res.error || !res.data || !res.data.length){
+    setNotice($('evalMsg'),res.error?.message||'تعذر حفظ تقييم المدرب.','err');
     return;
   }
   const evaluatedName = players.find(p=>String(p.id)===String(playerId))?.full_name || 'اللاعب';
@@ -2524,8 +2688,10 @@ function renderCoachEvalRows(rows){
   if(!rows.length){
     return '<p class="muted small" style="padding:12px">لا توجد تقييمات في هذا القسم.</p>';
   }
-  return `<table><thead><tr><th>اللاعب</th><th>التاريخ</th><th>فني / سلوك / لياقة</th><th>ملاحظات</th><th>حالة المشاهدة</th><th>إجراء</th></tr></thead><tbody>${rows.map(r=>{
+  return `<table><thead><tr><th>اللاعب</th><th>التاريخ</th><th>عناصر التقييم (1 إلى 5)</th><th>ملاحظات</th><th>حالة المشاهدة</th><th>إجراء</th></tr></thead><tbody>${rows.map(r=>{
     const pName = players.find(p=>String(p.id)===String(r.player_id))?.full_name || r.player_id || '—';
+    const parsed = extractCoachEvaluationView(r);
+    const summaryText = formatMetricsSummary(COACH_METRIC_DEFS, parsed.scores);
     const isSeen = Boolean(r.seen_at || localViewedCoachEvalIds.has(String(r.id)));
     const seenStatus = isSeen
       ? `<span class="badge">تم المشاهدة${r.seen_at ? ` (${new Date(r.seen_at).toLocaleString('ar-EG')})` : ''}</span>`
@@ -2533,8 +2699,8 @@ function renderCoachEvalRows(rows){
     return `<tr>
       <td>${esc(pName)}</td>
       <td>${esc(r.evaluation_date||'—')}</td>
-      <td>${r.technical_score??'—'} / ${r.behavior_score??'—'} / ${r.fitness_score??'—'}</td>
-      <td>${esc(r.notes||'—')}</td>
+      <td>${esc(summaryText)}</td>
+      <td>${esc(parsed.cleanNotes||'—')}</td>
       <td>${seenStatus}</td>
       <td>
         <button type="button" class="secondary" onclick="editCoachEvaluation('${esc(r.id)}')">تعديل</button>
@@ -2716,14 +2882,15 @@ async function loadParentFeedbackAdmin(){
     return;
   }
   setNotice($('parentFeedbackMsg'), `إجمالي تقييمات أولياء الأمور الواردة: ${list.length} — حالة الاستقبال: ${parentFeedbackEnabled ? 'مفعّل' : 'معطّل'}.`);
-  box.innerHTML=`<table><thead><tr><th>اللاعب</th><th>تقييم مستوى اللاعب (1-5)</th><th>تقييم الأكاديمية (1-5)</th><th>ملاحظات ولي الأمر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${list.map(row=>{
+  box.innerHTML=`<table><thead><tr><th>اللاعب</th><th>تقييم ولي الأمر (من 1 إلى 5)</th><th>ملاحظات ولي الأمر</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${list.map(row=>{
     const pName = players.find(p=>String(p.id)===String(row.player_id))?.full_name || row.player_id || '—';
+    const parsed = extractParentFeedbackView(row);
+    const summaryText = formatMetricsSummary(PARENT_METRIC_DEFS, parsed.scores);
     const isSeen = Boolean(row.seen_at || row.status === 'seen' || localSeenParentFeedbackIds.has(String(row.id)));
     return `<tr>
       <td>${esc(pName)}</td>
-      <td>${row.parent_player_level??'—'} / 5</td>
-      <td>${row.academy_rating??'—'} / 5</td>
-      <td>${esc(row.comments||'—')}</td>
+      <td>${esc(summaryText)}</td>
+      <td>${esc(parsed.cleanComments||'—')}</td>
       <td>${isSeen ? '<span class="badge">تم مشاهده تقيمك</span>' : '<span class="muted">جديد</span>'}</td>
       <td><button type="button" class="secondary" onclick="markParentFeedbackSeen('${esc(row.id)}')">تم مشاهده تقيمك</button></td>
     </tr>`;
@@ -4025,7 +4192,7 @@ async function syncParentFeedbackAvailability(){
   if(data === true){
     formEl.classList.remove('hidden');
     if(submitBtn) submitBtn.disabled=false;
-    setNotice(statusEl, 'استقبال التقييمات مفعّل حاليًا؛ يمكنك إرسال رأيك للإدارة (من 1 إلى 5).', '');
+    setNotice(statusEl, 'استقبال التقييمات مفعّل حاليًا؛ يمكنك إرسال تقييمك للإدارة (من 1 إلى 5).', '');
   }else{
     formEl.classList.add('hidden');
     if(submitBtn) submitBtn.disabled=true;
@@ -4059,13 +4226,15 @@ async function loadParentSubmittedFeedbackSection(){
   let anySeen = false;
   const htmlRows = rows.map(r => {
     const pName = linkedPlayersList.find(p => String(p.player_id) === String(r.player_id))?.full_name || 'اللاعب';
+    const parsed = extractParentFeedbackView(r);
+    const summaryText = formatMetricsSummary(PARENT_METRIC_DEFS, parsed.scores);
     const isSeen = Boolean(r.seen_at || r.status === 'seen' || localSeenParentFeedbackIds.has(String(r.id)));
     if(isSeen) anySeen = true;
 
     return `<div class="playerline">
       <span>
-        <b>${esc(pName)}</b> · مستوى اللاعب: ${r.parent_player_level ?? '—'}/5 · الأكاديمية: ${r.academy_rating ?? '—'}/5
-        ${r.comments ? `<br><small class="muted">${esc(r.comments)}</small>` : ''}
+        <b>${esc(pName)}</b> · <small>${esc(summaryText)}</small>
+        ${parsed.cleanComments ? `<br><small class="muted">${esc(parsed.cleanComments)}</small>` : ''}
         ${isSeen ? `<div class="notice ok" style="margin-top:6px">${seenMsg}</div>` : ''}
       </span>
       <span class="badge">${isSeen ? seenMsg : 'قيد المراجعة'}</span>
@@ -4122,6 +4291,23 @@ async function showParentDash(){
   linkedPlayerIds = new Set(linked.map(x=>String(x.player_id)).filter(Boolean));
   await recordParentSectionView('parent_portal', 'صفحة ولي الأمر');
 
+  let latestEvalMap = new Map();
+  if(linkedPlayerIds.size > 0){
+    try{
+      const {data:evData, error:evErr} = await client
+        .from('player_evaluations')
+        .select('*')
+        .in('player_id', Array.from(linkedPlayerIds))
+        .order('evaluation_date', {ascending: false});
+      if(!evErr && Array.isArray(evData)){
+        evData.forEach(row => {
+          const k = String(row.player_id);
+          if(!latestEvalMap.has(k)) latestEvalMap.set(k, row);
+        });
+      }
+    }catch(_){}
+  }
+
   $('linkedPlayers').innerHTML=p.error?`<div class="notice err">${esc(p.error.message)}</div>`:(linked.length ? `<b>اللاعبون المرتبطون بحسابك:</b> ` + linked.map(x=>`<span class="badge">${esc(x.full_name)}</span>`).join(' ') : '<span class="muted small">لا يوجد لاعب مرتبط حتى الآن</span>');
   $('linkRequests').innerHTML=r.error?`<div class="notice err">${esc(r.error.message)}</div>`:((r.data||[]).length ? `<b>طلبات الربط:</b> ` + (r.data||[]).map(x=>`<span class="badge">${esc(x.requested_name)} (${esc(x.status)})</span>`).join(' ') : '');
 
@@ -4134,7 +4320,16 @@ async function showParentDash(){
       : (linked.map(x=>{
           const hideBirth = isKidsGroup(x.group_id, x.group_note, x.group_name);
           const birthPart = hideBirth ? '' : `سنة الميلاد: ${x.birth_year||'—'} · `;
-          return `<div class="card" style="margin:10px 0"><h3>${esc(x.full_name)}</h3><div class="muted small">${birthPart}الفرع: ${esc(x.branch_name||'—')} · المجموعة: ${esc(x.group_name||x.group_note||'غير محددة')}</div><hr style="border-color:#443923"><b>تقييم المدرب للاعب (من 1 إلى 5)</b><p>المستوى الفني: ${x.technical_score??'—'} من 5 · السلوك: ${x.behavior_score??'—'} من 5 · اللياقة: ${x.fitness_score??'—'} من 5</p><p class="muted small">${esc(x.evaluation_notes||'لا توجد ملاحظات من المدرب بعد')}</p><div class="actions" style="margin-top:8px"><button type="button" class="secondary" onclick="markEvaluationSeen('${esc(x.player_id)}','${esc(x.evaluation_id||'')}')">تم مشاهدة التقييمات</button></div><div id="seenStatus-${esc(x.player_id)}" class="notice hidden"></div></div>`;
+          const rawEvalRow = latestEvalMap.get(String(x.player_id)) || {
+            technical_score: x.technical_score,
+            behavior_score: x.behavior_score,
+            fitness_score: x.fitness_score,
+            notes: x.evaluation_notes
+          };
+          const parsedEval = extractCoachEvaluationView(rawEvalRow);
+          const badgesHtml = formatMetricsBadges(COACH_METRIC_DEFS, parsedEval.scores);
+          const evalIdToMark = rawEvalRow?.id || x.evaluation_id || '';
+          return `<div class="card" style="margin:10px 0"><h3>${esc(x.full_name)}</h3><div class="muted small">${birthPart}الفرع: ${esc(x.branch_name||'—')} · المجموعة: ${esc(x.group_name||x.group_note||'غير محددة')}</div><hr style="border-color:#443923"><b>تقييم المدرب للاعب (من 1 إلى 5)</b>${badgesHtml}<p class="muted small">${esc(parsedEval.cleanNotes||'لا توجد ملاحظات من المدرب بعد')}</p><div class="actions" style="margin-top:8px"><button type="button" class="secondary" onclick="markEvaluationSeen('${esc(x.player_id)}','${esc(evalIdToMark)}')">تم مشاهدة التقييمات</button></div><div id="seenStatus-${esc(x.player_id)}" class="notice hidden"></div></div>`;
         }).join('') || '<p class="muted small">لا يوجد لاعب مرتبط حتى الآن لعرض تقييماته.</p>');
   }
 
@@ -4193,30 +4388,52 @@ async function sendParentFeedback(){
     return;
   }
 
-  const lvl=parseScore1To5($('feedbackLevel').value);
-  const acd=parseScore1To5($('feedbackAcademy').value);
-  if(lvl === null || acd === null){
-    setNotice(statusEl, 'يرجى إدخال تقييم صحيح من 1 إلى 5.', 'err');
-    return;
+  const parsedScores = {};
+  for(const def of PARENT_METRIC_DEFS){
+    const el = $(def.inputId);
+    const val = parseScore1To5(el?.value);
+    if(val === null){
+      setNotice(statusEl, `يرجى إدخال تقييم صحيح من 1 إلى 5 في خانة (${def.label}).`, 'err');
+      el?.focus();
+      return;
+    }
+    parsedScores[def.key] = val;
   }
 
-  const commentsVal = $('feedbackComment').value.trim()||null;
-  const payload = {
-    player_id:selectedPlayerId,
-    parent_player_level:lvl,
-    academy_rating:acd,
-    comments:commentsVal,
-    submitted_by:parentUser.id
+  const rawComments = $('feedbackComment').value.trim()||null;
+  const packedComments = packNotesWithMetrics(rawComments, parsedScores);
+
+  const fullPayload = {
+    player_id: selectedPlayerId,
+    ...parsedScores,
+    comments: packedComments,
+    submitted_by: parentUser.id
   };
 
-  let {data,error}=await client.from('parent_feedback').insert(payload).select('id').maybeSingle();
+  const fallbackPayload = {
+    player_id: selectedPlayerId,
+    parent_player_level: parsedScores.behavior_rating,
+    academy_rating: parsedScores.prayer_rating,
+    comments: packedComments,
+    submitted_by: parentUser.id
+  };
+
+  let {data,error}=await client.from('parent_feedback').insert(fullPayload).select('id').maybeSingle();
+
+  if(error){
+    const fbRes = await client.from('parent_feedback').insert(fallbackPayload).select('id').maybeSingle();
+    if(!fbRes.error && fbRes.data){
+      data = fbRes.data;
+      error = null;
+    }
+  }
 
   if(error){
     const rpcRes = await client.rpc('submit_parent_feedback', {
       p_player_id: selectedPlayerId,
-      p_parent_player_level: lvl,
-      p_academy_rating: acd,
-      p_comments: commentsVal
+      p_parent_player_level: parsedScores.behavior_rating,
+      p_academy_rating: parsedScores.prayer_rating,
+      p_comments: packedComments
     });
     if(!rpcRes.error && rpcRes.data && rpcRes.data.success !== false){
       data = { id: rpcRes.data.id || 'rpc-ok' };
@@ -4225,15 +4442,17 @@ async function sendParentFeedback(){
   }
 
   if(error || !data){
-    setNotice(statusEl, 'تعذر إرسال الرأي: ' + (error?.message || 'لم يتم حفظ التقييم.'), 'err');
+    setNotice(statusEl, 'تعذر إرسال التقييم: ' + (error?.message || 'لم يتم حفظ التقييم.'), 'err');
     return;
   }
 
-  $('feedbackLevel').value='';
-  $('feedbackAcademy').value='';
+  PARENT_METRIC_DEFS.forEach(def => {
+    const el = $(def.inputId);
+    if(el) el.value = '';
+  });
   $('feedbackComment').value='';
   setNotice(statusEl, 'تم إرسال التقييم بنجاح', 'ok');
-  showPlayerSavePopup('تم إرسال التقييم بنجاح', 'شكرًا لمشاركتك رأيك مع الإدارة');
+  showPlayerSavePopup('تم إرسال التقييم بنجاح', 'شكرًا لمشاركتك تقييمك مع الإدارة');
   await loadParentSubmittedFeedbackSection();
 }
 
